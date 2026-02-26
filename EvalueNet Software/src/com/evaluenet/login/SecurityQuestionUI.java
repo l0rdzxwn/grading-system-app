@@ -8,7 +8,7 @@ package com.evaluenet.login;
 
 
 import com.evaluenet.admin.Admin;
-import com.evaluenet.hr.HRLANDING;
+import com.evaluenet.hr.HRDashboard;
 import com.evaluenet.it.ITADDACC;
 import com.evaluenet.models.Account;
 import com.evaluenet.services.AccountService;

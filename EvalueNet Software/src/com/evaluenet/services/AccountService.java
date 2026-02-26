@@ -5,7 +5,7 @@
 package com.evaluenet.services;
 
 import com.evaluenet.admin.Admin;
-import com.evaluenet.hr.HRLANDING;
+import com.evaluenet.hr.HRDashboard;
 import com.evaluenet.it.ITADDACC;
 import com.evaluenet.login.SecurityQuestionUI;
 import com.evaluenet.models.Account;
@@ -109,10 +109,11 @@ public class AccountService {
             }
             case "HR" -> {
                 frame.dispose();
-                HRLANDING h1 = new HRLANDING(name);
+                HRDashboard h1 = new HRDashboard(name);
                 accRepo.resetByUsername(username);
                 h1.setVisible(true);  
             }
+
         }  
     }
     
@@ -155,10 +156,11 @@ public class AccountService {
             }
             case "HR" -> {
                 frame.dispose();
-                HRLANDING h1 = new HRLANDING(name);
+                HRDashboard h1 = new HRDashboard(name);
                 accRepo.resetByUsername(username);
                 h1.setVisible(true);  
             }
+
         }
     }
     
