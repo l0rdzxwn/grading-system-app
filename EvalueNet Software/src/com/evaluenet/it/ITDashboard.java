@@ -120,7 +120,7 @@ public class ITDashboard extends javax.swing.JFrame {
         jLabel15 = new javax.swing.JLabel();
         userField = new javax.swing.JTextField();
         jScrollPane2 = new javax.swing.JScrollPane();
-        accTable1 = new javax.swing.JTable();
+        accTableSQ = new javax.swing.JTable();
 
         jPanel4.setBackground(new java.awt.Color(0, 153, 102));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -678,11 +678,6 @@ public class ITDashboard extends javax.swing.JFrame {
         SetupSecurityQuestionDashboard.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(790, 80, 150, 40));
 
         ansSQ.setFont(new java.awt.Font("Tw Cen MT", 0, 12)); // NOI18N
-        ansSQ.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                ansSQActionPerformed(evt);
-            }
-        });
         SetupSecurityQuestionDashboard.add(ansSQ, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 80, 220, 40));
 
         jLabel13.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
@@ -690,11 +685,6 @@ public class ITDashboard extends javax.swing.JFrame {
         SetupSecurityQuestionDashboard.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 50, 210, 20));
 
         chosenSQ.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Choose a question", "What's the name of your first pet?", "What is your favorite food?", "Who is your favorite person?" }));
-        chosenSQ.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                chosenSQActionPerformed(evt);
-            }
-        });
         SetupSecurityQuestionDashboard.add(chosenSQ, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 80, 300, 40));
 
         jLabel15.setFont(new java.awt.Font("Tw Cen MT", 0, 18)); // NOI18N
@@ -702,9 +692,9 @@ public class ITDashboard extends javax.swing.JFrame {
         SetupSecurityQuestionDashboard.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 50, 90, 20));
         SetupSecurityQuestionDashboard.add(userField, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 80, 220, 40));
 
-        accTable1.setAutoCreateRowSorter(true);
-        accTable1.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
-        accTable1.setModel(new javax.swing.table.DefaultTableModel(
+        accTableSQ.setAutoCreateRowSorter(true);
+        accTableSQ.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        accTableSQ.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -717,7 +707,7 @@ public class ITDashboard extends javax.swing.JFrame {
                 "Name", "Username", "User Type", "Has Security Question"
             }
         ));
-        jScrollPane2.setViewportView(accTable1);
+        jScrollPane2.setViewportView(accTableSQ);
 
         SetupSecurityQuestionDashboard.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 130, 920, 450));
 
@@ -752,6 +742,7 @@ public class ITDashboard extends javax.swing.JFrame {
         userName.setEnabled(false);
     }
     
+    //Teacher name for Combobox
     private void fetchTeachers(){
         List<Teacher> teacher = tchServices.fetchTeachers();
         for(Teacher tch: teacher){
@@ -759,19 +750,23 @@ public class ITDashboard extends javax.swing.JFrame {
         }
     }
     
+    //Account Data
     private void fetchData(JTable table){
         Set<Account> account = itServices.getAll();
         DefaultTableModel accModel = (DefaultTableModel) table.getModel();
         accModel.setRowCount(0);
         for(Account acc: account){
-            Object[] dataRow = new Object[3];
+            Object[] dataRow = new Object[4];
             dataRow[0] = acc.getFullname();
             dataRow[1] = acc.getUsername();
             dataRow[2] = acc.getType();
+            dataRow[3] = acc.getQuestion();
             accModel.addRow(dataRow);
         }
     }
     
+            
+    //Account Analytics        
     private void fetchAnalytics(){
         numAdm.setText(Integer.toString(itServices.getAdminTotal()));
         numHR.setText(Integer.toString(itServices.getHRTotal()));
@@ -780,15 +775,11 @@ public class ITDashboard extends javax.swing.JFrame {
     
     
     private void manageAccBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_manageAccBtnActionPerformed
-        ITADDACCFORM iaf = new ITADDACCFORM(itVal.getText());
-        this.dispose();
-        iaf.setVisible(true);
+       
     }//GEN-LAST:event_manageAccBtnActionPerformed
 
     private void sqBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sqBtnActionPerformed
-        forgot f1 = new forgot();
-        f1.setVisible(true);
-        this.setVisible(false);
+
     }//GEN-LAST:event_sqBtnActionPerformed
 
     private void jButton10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton10ActionPerformed
@@ -873,19 +864,12 @@ public class ITDashboard extends javax.swing.JFrame {
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         String squestion = (String) chosenSQ.getSelectedItem();
         itServices.saveSQ(userField.getText(), ansSQ.getText(), squestion);
-        fetchData(accTable);
+        fetchData(accTableSQ);
     }//GEN-LAST:event_jButton2ActionPerformed
-
-    private void ansSQActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ansSQActionPerformed
-
-    }//GEN-LAST:event_ansSQActionPerformed
-
-    private void chosenSQActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chosenSQActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_chosenSQActionPerformed
 
     private void sqBtn2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sqBtn2ActionPerformed
         layout.show(MainPanel, "SqCard");
+        fetchData(accTableSQ);
     }//GEN-LAST:event_sqBtn2ActionPerformed
 
     private void tchNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tchNameActionPerformed
@@ -934,7 +918,7 @@ public class ITDashboard extends javax.swing.JFrame {
     private javax.swing.JPanel ManageAccountDashboard;
     private javax.swing.JPanel SetupSecurityQuestionDashboard;
     private javax.swing.JTable accTable;
-    private javax.swing.JTable accTable1;
+    private javax.swing.JTable accTableSQ;
     private javax.swing.JTextField ansSQ;
     private javax.swing.JComboBox<String> chosenSQ;
     private javax.swing.JButton createBtn;
