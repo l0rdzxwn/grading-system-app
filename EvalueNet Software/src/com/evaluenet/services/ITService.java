@@ -4,8 +4,8 @@
  */
 package com.evaluenet.services;
 
-import com.evaluenet.admin.SubjectForm;
-import com.evaluenet.admin.tablesf1;
+import com.evaluenet.admin.subject_management.SubjectForm;
+import com.evaluenet.admin.student_management.StudentList;
 import com.evaluenet.it.ITADDACC;
 import com.evaluenet.models.Account;
 import com.evaluenet.repository.AccountRepository;

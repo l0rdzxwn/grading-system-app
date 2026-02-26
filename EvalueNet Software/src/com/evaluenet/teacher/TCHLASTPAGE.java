@@ -8,7 +8,7 @@ import com.evaluenet.assessmentlist.PetaList;
 import com.evaluenet.assessmentlist.QuizList;
 import com.evaluenet.assessmentlist.PeriodicExamList;
 import com.evaluenet.assessmentlist.SummativeExamList;
-import com.evaluenet.admin.tablestudent;
+import com.evaluenet.admin.class_management.ClassList;
 import com.evaluenet.login.LoginUI;
 import com.mysql.cj.jdbc.result.ResultSetMetaData;
 import java.sql.DriverManager;
@@ -665,7 +665,7 @@ public class TCHLASTPAGE extends javax.swing.JFrame {
         
                 
         } catch (SQLException ex) {
-            Logger.getLogger(tablestudent.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(ClassList.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
      
@@ -928,7 +928,7 @@ scorePstmt.close();
 }
             }    
         } catch (SQLException ex) {
-            Logger.getLogger(tablestudent.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(ClassList.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
 
@@ -982,7 +982,7 @@ getValues.close();
 }
             }    
         } catch (SQLException ex) {
-            Logger.getLogger(tablestudent.class.getName()).log(Level.SEVERE, null, ex);
+            Logger.getLogger(ClassList.class.getName()).log(Level.SEVERE, null, ex);
         }
     }
 /*public void getGrades(){

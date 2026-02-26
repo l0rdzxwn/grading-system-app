@@ -872,8 +872,8 @@ public class ITDashboard extends javax.swing.JFrame {
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         String squestion = (String) chosenSQ.getSelectedItem();
-        service.saveSQ(userField.getText(), ansSQ.getText(), squestion);
-        displayIntoTable();
+        itServices.saveSQ(userField.getText(), ansSQ.getText(), squestion);
+        fetchData(accTable);
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void ansSQActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ansSQActionPerformed

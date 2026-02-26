@@ -5,8 +5,8 @@
 package com.evaluenet.repository;
 import com.evaluenet.models.*;
 import com.evaluenet.services.DatabaseService;
-import com.evaluenet.admin.SubjectForm;
-import com.evaluenet.admin.tablesf1;
+import com.evaluenet.admin.subject_management.SubjectForm;
+import com.evaluenet.admin.student_management.StudentList;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;

@@ -4,8 +4,9 @@
  */
 package com.evaluenet.admin;
 
-import com.evaluenet.admin.StudentAdd;
-import com.evaluenet.admin.SubjectAdd;
+import com.evaluenet.admin.class_management.ClassAdd;
+import com.evaluenet.admin.student_management.StudentAdd;
+import com.evaluenet.admin.subject_management.SubjectAdd;
 import com.evaluenet.it.forgot;
 import com.evaluenet.login.LoginUI;
 import java.awt.Color;
@@ -76,15 +77,10 @@ public class Admin extends javax.swing.JFrame {
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
-        jLabel2 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
         warningText = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
         jLabel9 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
 
         jLabel32.setFont(new java.awt.Font("Tw Cen MT", 1, 18)); // NOI18N
@@ -178,16 +174,8 @@ public class Admin extends javax.swing.JFrame {
         });
         getContentPane().add(jButton4);
         jButton4.setBounds(360, 310, 530, 70);
-        getContentPane().add(jLabel2);
-        jLabel2.setBounds(10, 190, 300, 110);
         getContentPane().add(jLabel6);
         jLabel6.setBounds(10, 310, 350, 80);
-
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(6, 102, 51));
-        jLabel5.setText("STUDENT BUTTON");
-        getContentPane().add(jLabel5);
-        jLabel5.setBounds(970, 150, 230, 32);
 
         warningText.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
@@ -196,20 +184,10 @@ public class Admin extends javax.swing.JFrame {
         });
         getContentPane().add(warningText);
         warningText.setBounds(360, 140, 530, 20);
-        getContentPane().add(jLabel4);
-        jLabel4.setBounds(910, 350, 340, 149);
-        getContentPane().add(jLabel8);
-        jLabel8.setBounds(910, 200, 360, 140);
         getContentPane().add(jLabel9);
         jLabel9.setBounds(660, 570, 370, 90);
         getContentPane().add(jLabel10);
         jLabel10.setBounds(300, 560, 320, 110);
-
-        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel7.setForeground(new java.awt.Color(6, 102, 51));
-        jLabel7.setText("CLASSES BUTTON");
-        getContentPane().add(jLabel7);
-        jLabel7.setBounds(30, 150, 210, 32);
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/EvalueNetPackage/2.jpg"))); // NOI18N
         getContentPane().add(jLabel3);
@@ -397,14 +375,9 @@ public class Admin extends javax.swing.JFrame {
     private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel32;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     public javax.swing.JLabel sht;
     private javax.swing.JLabel warningText;
