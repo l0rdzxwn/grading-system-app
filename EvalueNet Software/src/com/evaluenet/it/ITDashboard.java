@@ -31,13 +31,14 @@ public class ITDashboard extends javax.swing.JFrame {
     
     CardLayout layout;
     
-    public ITDashboard() {
+    public ITDashboard(String name) {
         initComponents();
         defaultObj();
         fetchTeachers();
         fetchData(accTable);
         fetchAnalytics();
         layout = (CardLayout) MainPanel.getLayout();
+        itVal1.setText(name);
         
     }
     
@@ -63,9 +64,9 @@ public class ITDashboard extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
-        jPanel5 = new javax.swing.JPanel();
+        TopPanel = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
-        jPanel6 = new javax.swing.JPanel();
+        SidePanel = new javax.swing.JPanel();
         manageAccBtn1 = new javax.swing.JButton();
         homeBtn = new javax.swing.JButton();
         jButton11 = new javax.swing.JButton();
@@ -203,13 +204,13 @@ public class ITDashboard extends javax.swing.JFrame {
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setLayout(new java.awt.GridBagLayout());
 
-        jPanel5.setBackground(new java.awt.Color(0, 108, 72));
-        jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        TopPanel.setBackground(new java.awt.Color(0, 108, 72));
+        TopPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel8.setFont(new java.awt.Font("Poppins SemiBold", 1, 24)); // NOI18N
         jLabel8.setForeground(new java.awt.Color(255, 255, 255));
         jLabel8.setText("IT Dashboard");
-        jPanel5.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 20, 190, 30));
+        TopPanel.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 20, 190, 30));
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -218,10 +219,10 @@ public class ITDashboard extends javax.swing.JFrame {
         gridBagConstraints.ipadx = 1040;
         gridBagConstraints.ipady = 20;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        jPanel3.add(jPanel5, gridBagConstraints);
+        jPanel3.add(TopPanel, gridBagConstraints);
 
-        jPanel6.setBackground(new java.awt.Color(0, 153, 102));
-        jPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        SidePanel.setBackground(new java.awt.Color(0, 153, 102));
+        SidePanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         manageAccBtn1.setBackground(new java.awt.Color(0, 153, 102));
         manageAccBtn1.setFont(new java.awt.Font("Poppins", 0, 18)); // NOI18N
@@ -233,7 +234,7 @@ public class ITDashboard extends javax.swing.JFrame {
                 manageAccBtn1ActionPerformed(evt);
             }
         });
-        jPanel6.add(manageAccBtn1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 210, 270, 90));
+        SidePanel.add(manageAccBtn1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 210, 270, 90));
 
         homeBtn.setBackground(new java.awt.Color(0, 153, 102));
         homeBtn.setFont(new java.awt.Font("Poppins", 0, 18)); // NOI18N
@@ -245,7 +246,7 @@ public class ITDashboard extends javax.swing.JFrame {
                 homeBtnActionPerformed(evt);
             }
         });
-        jPanel6.add(homeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 120, 270, 90));
+        SidePanel.add(homeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 120, 270, 90));
 
         jButton11.setBackground(new java.awt.Color(0, 108, 72));
         jButton11.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
@@ -257,7 +258,7 @@ public class ITDashboard extends javax.swing.JFrame {
                 jButton11ActionPerformed(evt);
             }
         });
-        jPanel6.add(jButton11, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 700, 250, 55));
+        SidePanel.add(jButton11, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 700, 250, 55));
 
         jPanel7.setBackground(new java.awt.Color(0, 153, 102));
         jPanel7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(242, 242, 242), 2));
@@ -270,15 +271,15 @@ public class ITDashboard extends javax.swing.JFrame {
 
         itVal1.setFont(new java.awt.Font("Poppins Medium", 0, 18)); // NOI18N
         itVal1.setForeground(new java.awt.Color(255, 255, 255));
-        itVal1.setText("LORD ZIERWIN");
-        jPanel7.add(itVal1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 30, 200, 30));
+        itVal1.setText("LORD ZIERWIN BALAJADIA");
+        jPanel7.add(itVal1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 30, 240, 30));
 
-        jPanel6.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(-10, 0, 290, 120));
+        SidePanel.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(-10, 0, 290, 120));
 
         jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel10.setForeground(new java.awt.Color(255, 255, 255));
         jLabel10.setText("IT Administrator");
-        jPanel6.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, 220, 30));
+        SidePanel.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, 220, 30));
 
         sqBtn2.setBackground(new java.awt.Color(0, 153, 102));
         sqBtn2.setFont(new java.awt.Font("Poppins", 0, 18)); // NOI18N
@@ -290,7 +291,7 @@ public class ITDashboard extends javax.swing.JFrame {
                 sqBtn2ActionPerformed(evt);
             }
         });
-        jPanel6.add(sqBtn2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 300, 270, 90));
+        SidePanel.add(sqBtn2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 300, 270, 90));
 
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -300,7 +301,7 @@ public class ITDashboard extends javax.swing.JFrame {
         gridBagConstraints.ipady = 45;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
         gridBagConstraints.insets = new java.awt.Insets(2, 0, 0, 0);
-        jPanel3.add(jPanel6, gridBagConstraints);
+        jPanel3.add(SidePanel, gridBagConstraints);
 
         javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
         jPanel8.setLayout(jPanel8Layout);
@@ -879,6 +880,12 @@ public class ITDashboard extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
+    
+    public static void launch(String name){
+        ITDashboard it = new ITDashboard(name);
+        it.setVisible(true);
+    }
+    
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -907,7 +914,7 @@ public class ITDashboard extends javax.swing.JFrame {
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new ITDashboard().setVisible(true);
+                launch("");
             }
         });
     }
@@ -917,6 +924,8 @@ public class ITDashboard extends javax.swing.JFrame {
     private javax.swing.JPanel MainPanel;
     private javax.swing.JPanel ManageAccountDashboard;
     private javax.swing.JPanel SetupSecurityQuestionDashboard;
+    private javax.swing.JPanel SidePanel;
+    private javax.swing.JPanel TopPanel;
     private javax.swing.JTable accTable;
     private javax.swing.JTable accTableSQ;
     private javax.swing.JTextField ansSQ;
@@ -962,8 +971,6 @@ public class ITDashboard extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel22;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JScrollPane jScrollPane1;

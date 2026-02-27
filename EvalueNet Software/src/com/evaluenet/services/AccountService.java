@@ -6,7 +6,7 @@ package com.evaluenet.services;
 
 import com.evaluenet.admin.Admin;
 import com.evaluenet.hr.HRDashboard;
-import com.evaluenet.it.ITADDACC;
+import com.evaluenet.it.ITDashboard;
 import com.evaluenet.login.SecurityQuestionUI;
 import com.evaluenet.models.Account;
 import com.evaluenet.repository.AccountRepository;
@@ -103,7 +103,7 @@ public class AccountService {
             }
             case "IT" -> {
                 frame.dispose();
-                ITADDACC i1 = new ITADDACC(name);
+                ITDashboard i1 = new ITDashboard(name);
                 accRepo.resetByUsername(username);
                 i1.setVisible(true);
             }
@@ -150,7 +150,7 @@ public class AccountService {
             }
             case "IT" -> {
                 frame.dispose();
-                ITADDACC i1 = new ITADDACC(name);
+                ITDashboard i1 = new ITDashboard(name);
                 accRepo.resetByUsername(username);
                 i1.setVisible(true);
             }

@@ -54,7 +54,7 @@ public class Admin extends javax.swing.JFrame {
             Logger.getLogger(Admin.class.getName()).log(Level.SEVERE, null, ex);
         }
         
-        getSecQues();
+   
         
         setDesign();
     }
@@ -71,17 +71,28 @@ public class Admin extends javax.swing.JFrame {
 
         jLabel32 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        jLabel10 = new javax.swing.JLabel();
+        TopPanel = new javax.swing.JPanel();
+        jLabel8 = new javax.swing.JLabel();
+        SidePanel = new javax.swing.JPanel();
+        homeBtn = new javax.swing.JButton();
+        jButton11 = new javax.swing.JButton();
+        jPanel7 = new javax.swing.JPanel();
+        jLabel11 = new javax.swing.JLabel();
         adminTitle = new javax.swing.JLabel();
-        sht = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
-        jLabel6 = new javax.swing.JLabel();
-        warningText = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
-        jLabel10 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
+        jButton2 = new javax.swing.JButton();
+        jPanel8 = new javax.swing.JPanel();
+        jLabel12 = new javax.swing.JLabel();
+        numInactiveStatus = new javax.swing.JLabel();
+        jPanel6 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        numActiveStatus = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        accTable = new javax.swing.JTable();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        accTable2 = new javax.swing.JTable();
 
         jLabel32.setFont(new java.awt.Font("Tw Cen MT", 1, 18)); // NOI18N
         jLabel32.setText("STUDENTS");
@@ -94,50 +105,68 @@ public class Admin extends javax.swing.JFrame {
                 formWindowClosing(evt);
             }
         });
-        getContentPane().setLayout(null);
-        getContentPane().add(jLabel1);
-        jLabel1.setBounds(470, 10, 0, 30);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 10, -1, 30));
+        getContentPane().add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(300, 560, 320, 110));
 
-        jButton1.setBackground(new java.awt.Color(204, 255, 204));
-        jButton1.setFont(new java.awt.Font("Tw Cen MT", 1, 18)); // NOI18N
-        jButton1.setText("LOG OUT");
-        jButton1.addActionListener(new java.awt.event.ActionListener() {
+        TopPanel.setBackground(new java.awt.Color(0, 108, 72));
+        TopPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel8.setFont(new java.awt.Font("Poppins SemiBold", 1, 24)); // NOI18N
+        jLabel8.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel8.setText("Admin Dashboard");
+        TopPanel.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, 320, 30));
+
+        getContentPane().add(TopPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1280, 70));
+
+        SidePanel.setBackground(new java.awt.Color(0, 153, 102));
+        SidePanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        homeBtn.setBackground(new java.awt.Color(0, 153, 102));
+        homeBtn.setFont(new java.awt.Font("Poppins", 0, 18)); // NOI18N
+        homeBtn.setForeground(new java.awt.Color(255, 255, 255));
+        homeBtn.setText("HOME");
+        homeBtn.setBorder(null);
+        homeBtn.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton1ActionPerformed(evt);
+                homeBtnActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton1);
-        jButton1.setBounds(1100, 50, 110, 40);
+        SidePanel.add(homeBtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 200, 270, 90));
 
-        adminTitle.setFont(new java.awt.Font("Tw Cen MT", 1, 20)); // NOI18N
-        adminTitle.setText("AdminName");
-        getContentPane().add(adminTitle);
-        adminTitle.setBounds(260, 50, 150, 20);
-
-        sht.setFont(new java.awt.Font("Tw Cen MT", 1, 20)); // NOI18N
-        sht.setText("Welcome, ");
-        getContentPane().add(sht);
-        sht.setBounds(170, 50, 90, 20);
-
-        jButton2.setBackground(new java.awt.Color(204, 255, 204));
-        jButton2.setFont(new java.awt.Font("Tw Cen MT", 1, 18)); // NOI18N
-        jButton2.setText("SUBJECTS");
-        jButton2.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jButton2MouseClicked(evt);
-            }
-        });
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
+        jButton11.setBackground(new java.awt.Color(0, 108, 72));
+        jButton11.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        jButton11.setForeground(new java.awt.Color(255, 255, 255));
+        jButton11.setText("LOG OUT");
+        jButton11.setBorder(null);
+        jButton11.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
+                jButton11ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton2);
-        jButton2.setBounds(360, 430, 530, 70);
+        SidePanel.add(jButton11, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 740, 250, 55));
 
-        jButton3.setBackground(new java.awt.Color(204, 255, 204));
-        jButton3.setFont(new java.awt.Font("Tw Cen MT", 1, 18)); // NOI18N
+        jPanel7.setBackground(new java.awt.Color(0, 153, 102));
+        jPanel7.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(242, 242, 242), 2));
+        jPanel7.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel11.setFont(new java.awt.Font("Poppins ExtraBold", 1, 24)); // NOI18N
+        jLabel11.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel11.setText("School Admin");
+        jPanel7.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 60, 240, 30));
+
+        adminTitle.setFont(new java.awt.Font("Poppins Medium", 0, 18)); // NOI18N
+        adminTitle.setForeground(new java.awt.Color(255, 255, 255));
+        adminTitle.setText("LORD ZIERWIN BALAJADIA");
+        jPanel7.add(adminTitle, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 30, 240, 30));
+
+        SidePanel.add(jPanel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(-10, 70, 300, 120));
+
+        jButton3.setBackground(new java.awt.Color(0, 153, 102));
+        jButton3.setFont(new java.awt.Font("Poppins", 0, 18)); // NOI18N
+        jButton3.setForeground(new java.awt.Color(255, 255, 255));
         jButton3.setText("CLASSES");
+        jButton3.setBorder(null);
         jButton3.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
             public void mouseDragged(java.awt.event.MouseEvent evt) {
                 jButton3MouseDragged(evt);
@@ -156,12 +185,13 @@ public class Admin extends javax.swing.JFrame {
                 jButton3ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton3);
-        jButton3.setBounds(360, 190, 530, 70);
+        SidePanel.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 300, 270, 90));
 
-        jButton4.setBackground(new java.awt.Color(204, 255, 204));
-        jButton4.setFont(new java.awt.Font("Tw Cen MT", 1, 18)); // NOI18N
+        jButton4.setBackground(new java.awt.Color(0, 153, 102));
+        jButton4.setFont(new java.awt.Font("Poppins", 0, 18)); // NOI18N
+        jButton4.setForeground(new java.awt.Color(255, 255, 255));
         jButton4.setText("STUDENTS");
+        jButton4.setBorder(null);
         jButton4.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jButton4MouseClicked(evt);
@@ -172,39 +202,134 @@ public class Admin extends javax.swing.JFrame {
                 jButton4ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton4);
-        jButton4.setBounds(360, 310, 530, 70);
-        getContentPane().add(jLabel6);
-        jLabel6.setBounds(10, 310, 350, 80);
+        SidePanel.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 400, 270, 90));
 
-        warningText.addMouseListener(new java.awt.event.MouseAdapter() {
+        jButton2.setBackground(new java.awt.Color(0, 153, 102));
+        jButton2.setFont(new java.awt.Font("Poppins", 0, 18)); // NOI18N
+        jButton2.setForeground(new java.awt.Color(255, 255, 255));
+        jButton2.setText("SUBJECTS");
+        jButton2.setBorder(null);
+        jButton2.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                warningTextMouseClicked(evt);
+                jButton2MouseClicked(evt);
             }
         });
-        getContentPane().add(warningText);
-        warningText.setBounds(360, 140, 530, 20);
-        getContentPane().add(jLabel9);
-        jLabel9.setBounds(660, 570, 370, 90);
-        getContentPane().add(jLabel10);
-        jLabel10.setBounds(300, 560, 320, 110);
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
+        SidePanel.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 510, 270, 90));
 
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/EvalueNetPackage/2.jpg"))); // NOI18N
-        getContentPane().add(jLabel3);
-        jLabel3.setBounds(0, 0, 1280, 800);
+        getContentPane().add(SidePanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 870));
 
-        setSize(new java.awt.Dimension(1296, 808));
+        jPanel8.setBackground(new java.awt.Color(0, 153, 102));
+
+        jLabel12.setFont(new java.awt.Font("Poppins Medium", 0, 18)); // NOI18N
+        jLabel12.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel12.setText("Total Subjects");
+
+        numInactiveStatus.setFont(new java.awt.Font("Poppins Medium", 1, 28)); // NOI18N
+        numInactiveStatus.setForeground(new java.awt.Color(255, 255, 255));
+        numInactiveStatus.setText("65");
+
+        javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
+        jPanel8.setLayout(jPanel8Layout);
+        jPanel8Layout.setHorizontalGroup(
+            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel8Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel12)
+                    .addComponent(numInactiveStatus))
+                .addGap(145, 145, 145))
+        );
+        jPanel8Layout.setVerticalGroup(
+            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel8Layout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addComponent(jLabel12)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(numInactiveStatus)
+                .addContainerGap())
+        );
+
+        getContentPane().add(jPanel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(830, 100, 320, 90));
+
+        jPanel6.setBackground(new java.awt.Color(0, 153, 102));
+
+        jLabel2.setFont(new java.awt.Font("Poppins Medium", 0, 18)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("Total Students");
+
+        numActiveStatus.setFont(new java.awt.Font("Poppins Medium", 1, 28)); // NOI18N
+        numActiveStatus.setForeground(new java.awt.Color(255, 255, 255));
+        numActiveStatus.setText("45");
+
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel2)
+                    .addComponent(numActiveStatus))
+                .addGap(154, 154, 154))
+        );
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(numActiveStatus)
+                .addContainerGap())
+        );
+
+        getContentPane().add(jPanel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 100, 320, -1));
+
+        accTable.setAutoCreateRowSorter(true);
+        accTable.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        accTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "Name", "Username", "User Type"
+            }
+        ));
+        jScrollPane1.setViewportView(accTable);
+
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 530, 900, 300));
+
+        accTable2.setAutoCreateRowSorter(true);
+        accTable2.setFont(new java.awt.Font("Poppins Medium", 0, 12)); // NOI18N
+        accTable2.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "Name", "Username", "User Type"
+            }
+        ));
+        jScrollPane3.setViewportView(accTable2);
+
+        getContentPane().add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 210, 900, 300));
+
+        setSize(new java.awt.Dimension(1296, 880));
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
-
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        LoginUI l1 = new LoginUI();
-        int answer = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?","Logout Confirmation", JOptionPane.YES_NO_OPTION);
-            if(answer == JOptionPane.YES_OPTION){
-        dispose();
-        l1.setVisible(true);
-            }
-    }//GEN-LAST:event_jButton1ActionPerformed
 
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
         // TODO add your handling code here:
@@ -218,22 +343,9 @@ public class Admin extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton2ActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-        
-    }//GEN-LAST:event_jButton3ActionPerformed
-
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
         
     }//GEN-LAST:event_jButton4ActionPerformed
-
-    private void jButton3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton3MouseClicked
-        String adminName = adminTitle.getText();
-        
-        ClassAdd ca = new ClassAdd(adminName);
-        
-        ca.setVisible(true);
-    
-    }//GEN-LAST:event_jButton3MouseClicked
 
     private void jButton4MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton4MouseClicked
         String adminName = adminTitle.getText();
@@ -253,19 +365,39 @@ public class Admin extends javax.swing.JFrame {
           
     }//GEN-LAST:event_jButton2MouseClicked
 
-    private void warningTextMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_warningTextMouseClicked
-        forgot f1 = new forgot();
-        f1.setVisible(true);
-        this.setVisible(false);
-    }//GEN-LAST:event_warningTextMouseClicked
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+
+    }//GEN-LAST:event_jButton3ActionPerformed
+
+    private void jButton3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton3MouseClicked
+        String adminName = adminTitle.getText();
+
+        ClassAdd ca = new ClassAdd(adminName);
+
+        ca.setVisible(true);
+
+    }//GEN-LAST:event_jButton3MouseClicked
 
     private void jButton3MouseMoved(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton3MouseMoved
-        jButton3.setToolTipText("You can either add class or view class list.");               
+        jButton3.setToolTipText("You can either add class or view class list.");
     }//GEN-LAST:event_jButton3MouseMoved
 
     private void jButton3MouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jButton3MouseDragged
-        
+
     }//GEN-LAST:event_jButton3MouseDragged
+
+    private void homeBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_homeBtnActionPerformed
+        
+    }//GEN-LAST:event_homeBtnActionPerformed
+
+    private void jButton11ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton11ActionPerformed
+        LoginUI l1 = new LoginUI();
+        int answer = JOptionPane.showConfirmDialog(this, "Are you sure you want to log out?","Logout Confirmation", JOptionPane.YES_NO_OPTION);
+        if(answer == JOptionPane.YES_OPTION){
+            dispose();
+            l1.setVisible(true);
+        }
+    }//GEN-LAST:event_jButton11ActionPerformed
 
     public void setDesign(){
          
@@ -284,35 +416,7 @@ public class Admin extends javax.swing.JFrame {
         
     
     
-    public void getSecQues(){
-        try {
-            String adminName = adminTitle.getText();
-            
-            PreparedStatement getSQ = conn.prepareStatement("SELECT username, FullName, SEC_QUES FROM tblaccounts WHERE FullName = ?");
-                getSQ.setString(1, adminName);
-                ResultSet findVal = getSQ.executeQuery();
-                    String sqVal = findVal.getString("SEC_QUES");
-        
-            if(!findVal.next()){
-                warningText.setVisible(true);
-                return;
-            }
-                    
-        if (sqVal.equals("none")) {
-            SwingUtilities.invokeLater(() -> {
-                warningText.setVisible(true);
-                warningText.setText("You haven't set a Security Question yet. Please proceed to the form.");
-            });
-        } else if (sqVal.equals("firstQues")) {
-            SwingUtilities.invokeLater(() -> {
-                warningText.setVisible(false);
-                warningText.setText("");
-            });
-        }
-        } catch (SQLException ex) {
-            Logger.getLogger(Admin.class.getName()).log(Level.SEVERE, null, ex);
-        }
-    }
+    
     
      public void establishConnection() throws SQLException, ClassNotFoundException{
         
@@ -368,18 +472,29 @@ public class Admin extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    public javax.swing.JLabel adminTitle;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JPanel SidePanel;
+    private javax.swing.JPanel TopPanel;
+    private javax.swing.JTable accTable;
+    private javax.swing.JTable accTable2;
+    private javax.swing.JLabel adminTitle;
+    private javax.swing.JButton homeBtn;
+    private javax.swing.JButton jButton11;
     private javax.swing.JButton jButton2;
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
-    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel32;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel9;
-    public javax.swing.JLabel sht;
-    private javax.swing.JLabel warningText;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JPanel jPanel7;
+    private javax.swing.JPanel jPanel8;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JLabel numActiveStatus;
+    private javax.swing.JLabel numInactiveStatus;
     // End of variables declaration//GEN-END:variables
 }
