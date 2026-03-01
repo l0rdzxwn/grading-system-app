@@ -109,7 +109,7 @@ public class SubjectList extends javax.swing.JFrame {
                 {null, null, null, null}
             },
             new String [] {
-                "ID", "Name", "Section", "Teacher"
+                "ID", "Subject Name", "Assigned Section", "Assigned Teacher"
             }
         ));
         jScrollPane1.setViewportView(subTbl);

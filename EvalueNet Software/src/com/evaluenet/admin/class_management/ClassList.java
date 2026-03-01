@@ -3,9 +3,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.evaluenet.admin.class_management;
-
-
-import com.evaluenet.admin.class_management.ClassAdd;
 import com.evaluenet.admin.class_management.ClassForm;
 import com.evaluenet.admin.student_management.StudentList;
 import com.evaluenet.login.LoginUI;
@@ -124,20 +121,20 @@ public class ClassList extends javax.swing.JFrame {
         studTable.setFont(new java.awt.Font("Tw Cen MT", 0, 14)); // NOI18N
         studTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
             },
             new String [] {
-                "LRN", "Student", "Strand", "Section"
+                "Section", "Strand", "Adviser"
             }
         ));
         studTable.setRowHeight(23);
@@ -150,7 +147,7 @@ public class ClassList extends javax.swing.JFrame {
         jScrollPane1.setViewportView(studTable);
 
         getContentPane().add(jScrollPane1);
-        jScrollPane1.setBounds(110, 230, 1080, 140);
+        jScrollPane1.setBounds(100, 230, 1080, 140);
         getContentPane().add(jLabel1);
         jLabel1.setBounds(780, 440, 10, 0);
 
@@ -194,7 +191,7 @@ public class ClassList extends javax.swing.JFrame {
         jLabel3.setFont(new java.awt.Font("Tw Cen MT", 1, 24)); // NOI18N
         jLabel3.setText("Assign a Class");
         getContentPane().add(jLabel3);
-        jLabel3.setBounds(1030, 390, 170, 30);
+        jLabel3.setBounds(1020, 380, 170, 30);
 
         jButton5.setBackground(new java.awt.Color(204, 255, 204));
         jButton5.setFont(new java.awt.Font("Tw Cen MT", 1, 18)); // NOI18N
@@ -271,10 +268,7 @@ public class ClassList extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
         
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-        ClassAdd sa = new ClassAdd(adminName.getText());
-        sa.setVisible(true);
-        sa.adminTitle.setText(adminName.getText());
-        this.setVisible(false);
+       
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing

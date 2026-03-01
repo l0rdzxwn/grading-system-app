@@ -94,7 +94,6 @@ public class StudentForm extends javax.swing.JFrame {
         jButton4 = new javax.swing.JButton();
         adminTitle1 = new javax.swing.JLabel();
         adminTtl = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
 
         jPanel1.setBackground(new java.awt.Color(0, 153, 51));
 
@@ -629,11 +628,6 @@ public class StudentForm extends javax.swing.JFrame {
         getContentPane().add(adminTtl);
         adminTtl.setBounds(250, 50, 120, 20);
 
-        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/EvalueNetPackage/2.jpg"))); // NOI18N
-        jLabel8.setText("jLabel8");
-        getContentPane().add(jLabel8);
-        jLabel8.setBounds(0, 0, 1280, 800);
-
         setSize(new java.awt.Dimension(1296, 808));
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
@@ -1146,7 +1140,6 @@ public class StudentForm extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JTextField mName;
     private javax.swing.JComboBox<String> month;

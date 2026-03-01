@@ -83,7 +83,6 @@ public class ClassForm extends javax.swing.JFrame {
         jButton4 = new javax.swing.JButton();
         adminName = new javax.swing.JLabel();
         adminTitle1 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setFocusable(false);
@@ -229,14 +228,6 @@ public class ClassForm extends javax.swing.JFrame {
         getContentPane().add(adminTitle1);
         adminTitle1.setBounds(160, 50, 90, 20);
 
-        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/EvalueNetPackage/2.jpg"))); // NOI18N
-        jLabel5.setText("jLabel5");
-        jLabel5.setMaximumSize(new java.awt.Dimension(1280, 800));
-        jLabel5.setMinimumSize(new java.awt.Dimension(1280, 800));
-        jLabel5.setPreferredSize(new java.awt.Dimension(1280, 800));
-        getContentPane().add(jLabel5);
-        jLabel5.setBounds(0, 0, 1280, 800);
-
         setSize(new java.awt.Dimension(1296, 808));
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
@@ -342,11 +333,7 @@ public class ClassForm extends javax.swing.JFrame {
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
-        String adminName = this.adminName.getText();
         
-        ClassAdd ca = new ClassAdd(this.adminName.getText());
-        ca.setVisible(true);
-        this.setVisible(false);
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void studSizeKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_studSizeKeyTyped
@@ -570,7 +557,6 @@ public class ClassForm extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JScrollPane jScrollPane1;
