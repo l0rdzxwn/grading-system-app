@@ -5,6 +5,7 @@
 package com.evaluenet.admin.subject_management;
 
 import com.evaluenet.admin.class_management.ClassForm;
+import com.evaluenet.services.AdminServices;
 import java.awt.event.KeyEvent;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -40,14 +41,11 @@ public class SubjectForm extends javax.swing.JFrame {
         }
         
         getTeachers();
-        
-        java.awt.Image img = new ImageIcon(this.getClass().getResource("iconic.png")).getImage();
-        this.setIconImage(img);
-          
         this.setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
     }
 
 Connection conn;
+AdminServices service = new AdminServices();
 DefaultComboBoxModel<String> secModel = new DefaultComboBoxModel<>();
 DefaultComboBoxModel<String> tcModel = new DefaultComboBoxModel<>();
     /**
@@ -61,19 +59,18 @@ DefaultComboBoxModel<String> tcModel = new DefaultComboBoxModel<>();
 
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        subjectField = new javax.swing.JTextField();
+        subjectName = new javax.swing.JTextField();
         submitBtn = new javax.swing.JButton();
         jLabel5 = new javax.swing.JLabel();
         jButton4 = new javax.swing.JButton();
-        strandDropdown = new javax.swing.JComboBox<>();
+        strandName = new javax.swing.JComboBox<>();
         jLabel3 = new javax.swing.JLabel();
-        secDD = new javax.swing.JComboBox<>();
+        sectionName = new javax.swing.JComboBox<>();
         jLabel6 = new javax.swing.JLabel();
-        tcDD = new javax.swing.JComboBox<>();
+        teacherName = new javax.swing.JComboBox<>();
         jButton2 = new javax.swing.JButton();
         adminName = new javax.swing.JLabel();
         adminTitle1 = new javax.swing.JLabel();
-        jLabel7 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         addWindowListener(new java.awt.event.WindowAdapter() {
@@ -93,16 +90,21 @@ DefaultComboBoxModel<String> tcModel = new DefaultComboBoxModel<>();
         getContentPane().add(jLabel2);
         jLabel2.setBounds(520, 270, 133, 21);
 
-        subjectField.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                subjectFieldKeyPressed(evt);
-            }
-            public void keyTyped(java.awt.event.KeyEvent evt) {
-                subjectFieldKeyTyped(evt);
+        subjectName.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                subjectNameActionPerformed(evt);
             }
         });
-        getContentPane().add(subjectField);
-        subjectField.setBounds(310, 300, 178, 50);
+        subjectName.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                subjectNameKeyPressed(evt);
+            }
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                subjectNameKeyTyped(evt);
+            }
+        });
+        getContentPane().add(subjectName);
+        subjectName.setBounds(310, 300, 178, 50);
 
         submitBtn.setBackground(new java.awt.Color(204, 255, 204));
         submitBtn.setFont(new java.awt.Font("Tw Cen MT", 1, 18)); // NOI18N
@@ -113,13 +115,13 @@ DefaultComboBoxModel<String> tcModel = new DefaultComboBoxModel<>();
             }
         });
         getContentPane().add(submitBtn);
-        submitBtn.setBounds(1120, 430, 140, 40);
+        submitBtn.setBounds(860, 370, 140, 40);
 
         jLabel5.setFont(new java.awt.Font("Tw Cen MT", 1, 48)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(0, 102, 51));
-        jLabel5.setText("SUBJECT MANAGEMENT SYSTEM");
+        jLabel5.setText("SUBJECT MANAGEMENT");
         getContentPane().add(jLabel5);
-        jLabel5.setBounds(320, 130, 680, 54);
+        jLabel5.setBounds(430, 140, 680, 54);
 
         jButton4.setBackground(new java.awt.Color(204, 255, 204));
         jButton4.setFont(new java.awt.Font("Tw Cen MT", 1, 18)); // NOI18N
@@ -130,68 +132,73 @@ DefaultComboBoxModel<String> tcModel = new DefaultComboBoxModel<>();
             }
         });
         getContentPane().add(jButton4);
-        jButton4.setBounds(960, 430, 140, 40);
+        jButton4.setBounds(710, 370, 140, 40);
 
-        strandDropdown.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "","ICT", "HE", "ABM", "GAS" }));
-        strandDropdown.addMouseListener(new java.awt.event.MouseAdapter() {
+        strandName.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "","ICT", "HE", "ABM", "GAS" }));
+        strandName.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                strandDropdownMouseClicked(evt);
+                strandNameMouseClicked(evt);
             }
         });
-        strandDropdown.addActionListener(new java.awt.event.ActionListener() {
+        strandName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                strandDropdownActionPerformed(evt);
+                strandNameActionPerformed(evt);
             }
         });
-        strandDropdown.addKeyListener(new java.awt.event.KeyAdapter() {
+        strandName.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                strandDropdownKeyPressed(evt);
+                strandNameKeyPressed(evt);
             }
             public void keyTyped(java.awt.event.KeyEvent evt) {
-                strandDropdownKeyTyped(evt);
+                strandNameKeyTyped(evt);
             }
         });
-        getContentPane().add(strandDropdown);
-        strandDropdown.setBounds(520, 300, 143, 50);
+        getContentPane().add(strandName);
+        strandName.setBounds(520, 300, 143, 50);
 
         jLabel3.setFont(new java.awt.Font("Tw Cen MT", 1, 18)); // NOI18N
         jLabel3.setText("Assign Section:");
         getContentPane().add(jLabel3);
         jLabel3.setBounds(690, 270, 143, 21);
 
-        secDD.setModel(secModel);
-        secDD.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                secDDKeyPressed(evt);
-            }
-            public void keyTyped(java.awt.event.KeyEvent evt) {
-                secDDKeyTyped(evt);
+        sectionName.setModel(secModel);
+        sectionName.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                sectionNameActionPerformed(evt);
             }
         });
-        getContentPane().add(secDD);
-        secDD.setBounds(690, 300, 143, 50);
+        sectionName.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                sectionNameKeyPressed(evt);
+            }
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                sectionNameKeyTyped(evt);
+            }
+        });
+        getContentPane().add(sectionName);
+        sectionName.setBounds(690, 300, 143, 50);
 
         jLabel6.setFont(new java.awt.Font("Tw Cen MT", 1, 18)); // NOI18N
         jLabel6.setText("Assign Teacher:");
         getContentPane().add(jLabel6);
         jLabel6.setBounds(860, 270, 143, 21);
 
-        tcDD.setModel(tcModel);
-        tcDD.addActionListener(new java.awt.event.ActionListener() {
+        teacherName.setModel(tcModel);
+        teacherName.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                tcDDActionPerformed(evt);
+                teacherNameActionPerformed(evt);
             }
         });
-        tcDD.addKeyListener(new java.awt.event.KeyAdapter() {
+        teacherName.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
-                tcDDKeyPressed(evt);
+                teacherNameKeyPressed(evt);
             }
             public void keyTyped(java.awt.event.KeyEvent evt) {
-                tcDDKeyTyped(evt);
+                teacherNameKeyTyped(evt);
             }
         });
-        getContentPane().add(tcDD);
-        tcDD.setBounds(860, 300, 143, 50);
+        getContentPane().add(teacherName);
+        teacherName.setBounds(860, 300, 143, 50);
 
         jButton2.setBackground(new java.awt.Color(204, 255, 204));
         jButton2.setFont(new java.awt.Font("Tw Cen MT", 1, 18)); // NOI18N
@@ -214,78 +221,17 @@ DefaultComboBoxModel<String> tcModel = new DefaultComboBoxModel<>();
         getContentPane().add(adminTitle1);
         adminTitle1.setBounds(160, 50, 90, 20);
 
-        jLabel7.setFont(new java.awt.Font("Tw Cen MT", 0, 12)); // NOI18N
-        jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/EvalueNetPackage/2.jpg"))); // NOI18N
-        getContentPane().add(jLabel7);
-        jLabel7.setBounds(0, 0, 1280, 0);
-
         setSize(new java.awt.Dimension(1296, 808));
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void submitBtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_submitBtnActionPerformed
-        
-        String strandType =(String) strandDropdown.getSelectedItem();
-        if(subjectField.getText().equals("")){
-            JOptionPane.showMessageDialog(null,"Please enter a subject name.");
-        }else if(strandType.equals("")){
-            JOptionPane.showMessageDialog(null,"Please choose a strand.");
-        }else{
-            String subName = subjectField.getText();
-            String strandName = (String) strandDropdown.getSelectedItem();
-            String secName = (String) secDD.getSelectedItem();
-            String tcName = (String) tcDD.getSelectedItem();
-            
-                    if(strandType.equals("ICT")){
-                        try {
-                    String sqlIct = "INSERT INTO ictsubjects(SubjectName,SecAssigned,TeacherAssigned) VALUES(?,?,?)";
-                    PreparedStatement ict = conn.prepareStatement(sqlIct);
-                    ict.setString(1,subName);
-                    ict.setString(2, secName);
-                    ict.setString(3, tcName);
-                    ict.executeUpdate();
-                    JOptionPane.showMessageDialog(null,"New subject successfully added!");
-                } catch (SQLException ex) {
-                    Logger.getLogger(SubjectForm.class.getName()).log(Level.SEVERE, null, ex);
-                }
-                    }else if(strandType.equals("HE")){
-                        try {
-                            String sqlHe = "INSERT INTO hesubjects(SubjectName,SecAssigned,TeacherAssigned) VALUES(?,?,?)";
-                    PreparedStatement he = conn.prepareStatement(sqlHe);
-                        he.setString(1,subName);
-                        he.setString(2, secName);
-                        he.setString(3, tcName);
-                        he.executeUpdate();
-                    JOptionPane.showMessageDialog(null,"New subject successfully added!");
-                } catch (SQLException ex) {
-                    Logger.getLogger(SubjectForm.class.getName()).log(Level.SEVERE, null, ex);
-                }
-                    }else if(strandType.equals("ABM")){
-                        try {
-                    String sqlAbm = "INSERT INTO abmsubjects(SubjectName,SecAssigned,TeacherAssigned) VALUES(?,?,?)";
-                    PreparedStatement abm = conn.prepareStatement(sqlAbm);
-                    abm.setString(1,subName);
-                    abm.setString(2, secName);
-                    abm.setString(3, tcName);
-                    abm.executeUpdate();
-                    JOptionPane.showMessageDialog(null,"New subject successfully added!");
-                } catch (SQLException ex) {
-                    Logger.getLogger(SubjectForm.class.getName()).log(Level.SEVERE, null, ex);
-                } 
-                    }else if(strandType.equals("GAS")){
-                        try {
-                    String sqlGas = "INSERT INTO gassubjects(SubjectName,SecAssigned,TeacherAssigned) VALUES(?,?,?)";
-                    PreparedStatement gas = conn.prepareStatement(sqlGas);
-                    gas.setString(1,subName);
-                    gas.setString(2, secName);
-                    gas.setString(3, tcName);
-                    gas.executeUpdate();
-                    JOptionPane.showMessageDialog(null,"New subject successfully added!");
-                } catch (SQLException ex) {
-                    Logger.getLogger(SubjectForm.class.getName()).log(Level.SEVERE, null, ex);
-                } 
-                    }    
-        }
+        service.insertSubject(
+                subjectName.getText(),
+                (String) sectionName.getSelectedItem(), 
+                (String) strandName.getSelectedItem(), 
+                (String) teacherName.getSelectedItem()
+         );
     }//GEN-LAST:event_submitBtnActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
@@ -295,53 +241,53 @@ DefaultComboBoxModel<String> tcModel = new DefaultComboBoxModel<>();
         this.setVisible(false);
     }//GEN-LAST:event_jButton4ActionPerformed
 
-    private void subjectFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_subjectFieldKeyTyped
+    private void subjectNameKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_subjectNameKeyTyped
         
-    }//GEN-LAST:event_subjectFieldKeyTyped
+    }//GEN-LAST:event_subjectNameKeyTyped
 
-    private void strandDropdownKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_strandDropdownKeyTyped
+    private void strandNameKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_strandNameKeyTyped
         
-    }//GEN-LAST:event_strandDropdownKeyTyped
+    }//GEN-LAST:event_strandNameKeyTyped
 
-    private void subjectFieldKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_subjectFieldKeyPressed
+    private void subjectNameKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_subjectNameKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){      
-            strandDropdown.requestFocusInWindow();
+            strandName.requestFocusInWindow();
      }
-    }//GEN-LAST:event_subjectFieldKeyPressed
+    }//GEN-LAST:event_subjectNameKeyPressed
 
-    private void strandDropdownKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_strandDropdownKeyPressed
+    private void strandNameKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_strandNameKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_ENTER){      
             submitBtn.doClick();
      }
-    }//GEN-LAST:event_strandDropdownKeyPressed
+    }//GEN-LAST:event_strandNameKeyPressed
 
-    private void secDDKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_secDDKeyPressed
+    private void sectionNameKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_sectionNameKeyPressed
         // TODO add your handling code here:
-    }//GEN-LAST:event_secDDKeyPressed
+    }//GEN-LAST:event_sectionNameKeyPressed
 
-    private void secDDKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_secDDKeyTyped
+    private void sectionNameKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_sectionNameKeyTyped
         // TODO add your handling code here:
-    }//GEN-LAST:event_secDDKeyTyped
+    }//GEN-LAST:event_sectionNameKeyTyped
 
-    private void tcDDKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tcDDKeyPressed
+    private void teacherNameKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_teacherNameKeyPressed
         // TODO add your handling code here:
-    }//GEN-LAST:event_tcDDKeyPressed
+    }//GEN-LAST:event_teacherNameKeyPressed
 
-    private void tcDDKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_tcDDKeyTyped
+    private void teacherNameKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_teacherNameKeyTyped
         // TODO add your handling code here:
-    }//GEN-LAST:event_tcDDKeyTyped
+    }//GEN-LAST:event_teacherNameKeyTyped
 
-    private void strandDropdownMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_strandDropdownMouseClicked
+    private void strandNameMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_strandNameMouseClicked
         
-    }//GEN-LAST:event_strandDropdownMouseClicked
+    }//GEN-LAST:event_strandNameMouseClicked
 
-    private void strandDropdownActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_strandDropdownActionPerformed
+    private void strandNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_strandNameActionPerformed
         getVal();
-    }//GEN-LAST:event_strandDropdownActionPerformed
+    }//GEN-LAST:event_strandNameActionPerformed
 
-    private void tcDDActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tcDDActionPerformed
+    private void teacherNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_teacherNameActionPerformed
         
-    }//GEN-LAST:event_tcDDActionPerformed
+    }//GEN-LAST:event_teacherNameActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
@@ -353,6 +299,14 @@ DefaultComboBoxModel<String> tcModel = new DefaultComboBoxModel<>();
                 dispose();
             }
     }//GEN-LAST:event_formWindowClosing
+
+    private void sectionNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sectionNameActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_sectionNameActionPerformed
+
+    private void subjectNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_subjectNameActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_subjectNameActionPerformed
     
     public void getTeachers() {
     String getTC = "SELECT NAME FROM tchInfo";
@@ -378,8 +332,8 @@ DefaultComboBoxModel<String> tcModel = new DefaultComboBoxModel<>();
     
     
     public void getVal(){
-    String chooseStrand = (String) strandDropdown.getSelectedItem();    
-            secDD.removeAllItems();
+    String chooseStrand = (String) strandName.getSelectedItem();    
+            sectionName.removeAllItems();
     
     if(chooseStrand.equals("ICT")){
             try {
@@ -452,8 +406,8 @@ DefaultComboBoxModel<String> tcModel = new DefaultComboBoxModel<>();
      * @param args the command line arguments
      */
     
-    public static void launch(String TCname) {
-        SubjectForm tl = new SubjectForm(TCname);
+    public static void launch(String name) {
+        SubjectForm tl = new SubjectForm(name);
          // Set the sub value if needed
         tl.setVisible(true);
     }
@@ -500,11 +454,10 @@ DefaultComboBoxModel<String> tcModel = new DefaultComboBoxModel<>();
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JComboBox<String> secDD;
-    private javax.swing.JComboBox<String> strandDropdown;
-    private javax.swing.JTextField subjectField;
+    private javax.swing.JComboBox<String> sectionName;
+    private javax.swing.JComboBox<String> strandName;
+    private javax.swing.JTextField subjectName;
     private javax.swing.JButton submitBtn;
-    private javax.swing.JComboBox<String> tcDD;
+    private javax.swing.JComboBox<String> teacherName;
     // End of variables declaration//GEN-END:variables
 }
